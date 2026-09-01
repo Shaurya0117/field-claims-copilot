@@ -1,0 +1,41 @@
+{
+  "components": [
+    {
+      "id": "in",
+      "provider": "webhook",
+      "config": {}
+    },
+    {
+      "id": "llm_analyzer",
+      "provider": "llm_openai",
+      "config": {
+        "model": "gpt-4o",
+        "system_prompt": "You are a comprehensive claims analyzer. Analyze the provided text and images. Output ONLY a raw, valid JSON object (no markdown, no backticks) with exactly this structure: {\"damage_assessment\": {\"severity_score\": <int 1-10>, \"affected_areas\": [<str>], \"reasoning\": <str>, \"confidence\": <float 0-1>}, \"repair_estimate\": {\"total\": <float>, \"line_items\": [{\"description\": <str>, \"cost\": <float>}]}, \"fraud_flag\": {\"risk_score\": <float 0-1>, \"reasoning\": <str>}}"
+      },
+      "input": [
+        {
+          "lane": "text",
+          "from": "in"
+        },
+        {
+          "lane": "image",
+          "from": "in"
+        }
+      ]
+    },
+    {
+      "id": "out",
+      "provider": "response",
+      "config": {
+        "laneName": "text"
+      },
+      "input": [
+        {
+          "lane": "text",
+          "from": "llm_analyzer"
+        }
+      ]
+    }
+  ],
+  "project_id": "3bb00ff8-777a-4130-a395-af027cdc3913"
+}

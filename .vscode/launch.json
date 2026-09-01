@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug ClaimForge",
+      "type": "msedge",
+      "request": "launch",
+      "url": "https://staging.rocketride.ai:443/?appid=local.claimforge&rrdev=1",
+      "webRoot": "${workspaceFolder}/apps/claimforge-ui",
+      "sourceMapPathOverrides": {
+        "webpack:///./*": "${workspaceFolder}/apps/claimforge-ui/*",
+        "webpack:///*": "*"
+      }
+    }
+  ]
+}
