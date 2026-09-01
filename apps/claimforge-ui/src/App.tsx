@@ -7,10 +7,11 @@
  * ClaimForge — root component rendered by the RocketRide shell.
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import type { ShellAppProps } from 'shell';
 import { AppLayout } from 'shell';
 
+import LandingPage from './components/LandingPage';
 import ClaimIntakeForm from './components/ClaimIntakeForm';
 import AdjusterDashboard from './components/AdjusterDashboard';
 
@@ -21,12 +22,16 @@ import './index.css';
 // =============================================================================
 
 const Content: React.FC<ShellAppProps> = ({ isConnected, identity }) => {
-  const [view, setView] = useState<'intake' | 'dashboard'>('intake');
+  const [view, setView] = useState<'landing' | 'intake' | 'dashboard'>('landing');
+
+  if (view === 'landing') {
+    return <LandingPage onNavigate={(v: string) => setView(v as any)} />;
+  }
 
   return (
     <div className="min-h-screen bg-gray-100 font-sans w-full text-black">
       <nav className="bg-blue-900 text-white p-4 flex justify-between items-center shadow-md">
-        <h1 className="text-2xl font-bold">ClaimForge</h1>
+        <h1 className="text-2xl font-bold cursor-pointer" onClick={() => setView('landing')}>ClaimForge</h1>
         <div className="flex gap-2">
           <button 
             className={`px-4 py-2 rounded font-semibold ${view === 'intake' ? 'bg-blue-700' : 'hover:bg-blue-800'}`}
